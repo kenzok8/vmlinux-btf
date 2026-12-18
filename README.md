@@ -2,7 +2,7 @@
 
 # 🧬 vmlinux-btf
 
-**为没开 BTF 的 OpenWrt 固件补上内核 BTF，让 dae / daed 正常启动**
+**为没开 BTF 的 OpenWrt 固件补上内核 BTF，让 dae / daed / honk 正常启动**
 
 [![Build](https://github.com/kenzok8/vmlinux-btf/actions/workflows/build.yml/badge.svg)](https://github.com/kenzok8/vmlinux-btf/actions/workflows/build.yml)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
@@ -16,14 +16,14 @@
 
 ## 🤔 为什么需要它
 
-dae / daed 用 **CO-RE eBPF**，加载时需要当前内核的 BTF 信息。
+dae / daed / honk 用 **CO-RE eBPF**，加载时需要当前内核的 BTF 信息。
 
-| 内核情况 | `/sys/kernel/btf/vmlinux` | daed 能否启动 |
+| 内核情况 | `/sys/kernel/btf/vmlinux` | daed / honk 能否启动 |
 |---------|:--:|:--:|
 | 开了 `CONFIG_DEBUG_INFO_BTF`（ImmortalWrt 25.12 等） | ✅ 有 | ✅ 正常 |
 | 没开（官方 OpenWrt、在线 ImageBuilder 固件） | ❌ 无 | ❌ **起不来** |
 
-很多固件默认**不开** BTF，daed 就会启动失败。装上本包即可补齐。
+很多固件默认**不开** BTF，daed / honk 就会启动失败。装上本包即可补齐。
 
 ## ⚙️ 工作原理
 
@@ -38,7 +38,7 @@ OpenWrt 内核源码 + .config
         │
         ▼
 cilium/ebpf 在 /sys/kernel/btf/vmlinux 缺失时
-自动 fallback 到这里读取 → daed 启动成功 ✓
+自动 fallback 到这里读取 → daed / honk 启动成功 ✓
 ```
 
 > 包版本跟随内核版本（`PKG_VERSION = LINUX_VERSION`）。BTF 在同一内核 minor 系列内兼容，所以一个 `6.6.x` 的包可用于其它 `6.6.y` 固件。
@@ -62,8 +62,8 @@ cilium/ebpf 在 /sys/kernel/btf/vmlinux 缺失时
 uname -r            # 例如 6.6.141  → 选 6.6.x 的包
 opkg install ./vmlinux-btf_*.ipk     # 或 apk add ./vmlinux-btf-*.apk
 
-# 3. 重启 daed
-/etc/init.d/daed restart
+# 3. 重启 daed / honk
+/etc/init.d/daed restart   # honk 则 /etc/init.d/honk restart
 ```
 
 ## 🔨 自行构建
@@ -84,5 +84,5 @@ gh workflow run build.yml -f kernel_version=6.12.112   # 指定 25.12 影子内�
 ---
 
 <div align="center">
-<sub>为 <a href="https://github.com/kenzok8/openwrt-daede">openwrt-daede</a> 等 eBPF 依赖提供 BTF 支持</sub>
+<sub>为 <a href="https://github.com/kenzok8/openwrt-daede">openwrt-daede</a>、<a href="https://github.com/kenzok8/openwrt-honk">openwrt-honk</a> 等 eBPF 依赖提供 BTF 支持</sub>
 </div>

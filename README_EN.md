@@ -2,7 +2,7 @@
 
 # 🧬 vmlinux-btf
 
-**Supply kernel BTF to OpenWrt firmware built without it, so dae / daed start.**
+**Supply kernel BTF to OpenWrt firmware built without it, so dae / daed / honk start.**
 
 [![Build](https://github.com/kenzok8/vmlinux-btf/actions/workflows/build.yml/badge.svg)](https://github.com/kenzok8/vmlinux-btf/actions/workflows/build.yml)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
@@ -16,14 +16,14 @@
 
 ## 🤔 Why
 
-dae / daed load **CO-RE eBPF** programs that need the running kernel's BTF.
+dae / daed / honk load **CO-RE eBPF** programs that need the running kernel's BTF.
 
-| Kernel | `/sys/kernel/btf/vmlinux` | daed starts |
+| Kernel | `/sys/kernel/btf/vmlinux` | daed / honk start |
 |--------|:--:|:--:|
 | `CONFIG_DEBUG_INFO_BTF` enabled (ImmortalWrt 25.12, …) | ✅ present | ✅ yes |
 | Not enabled (stock OpenWrt, online ImageBuilder images) | ❌ absent | ❌ **fails** |
 
-Many firmwares ship **without** BTF, so daed won't start. Installing this package fixes that.
+Many firmwares ship **without** BTF, so daed / honk won't start. Installing this package fixes that.
 
 ## ⚙️ How it works
 
@@ -38,7 +38,7 @@ OpenWrt kernel source + .config
         │
         ▼
 cilium/ebpf falls back here when
-/sys/kernel/btf/vmlinux is absent → daed starts ✓
+/sys/kernel/btf/vmlinux is absent → daed / honk start ✓
 ```
 
 > The package version tracks the kernel version (`PKG_VERSION = LINUX_VERSION`).
@@ -64,8 +64,8 @@ cilium/ebpf falls back here when
 uname -r            # e.g. 6.6.141  → pick the 6.6.x package
 opkg install ./vmlinux-btf_*.ipk     # or: apk add ./vmlinux-btf-*.apk
 
-# 3. Restart daed
-/etc/init.d/daed restart
+# 3. Restart daed / honk
+/etc/init.d/daed restart   # or /etc/init.d/honk restart
 ```
 
 ## 🔨 Build it yourself
@@ -84,5 +84,5 @@ Recipe adapted from [sbwml](https://github.com/sbwml/package_kernel_vmlinux-btf)
 ---
 
 <div align="center">
-<sub>BTF support for <a href="https://github.com/kenzok8/openwrt-daede">openwrt-daede</a> and other eBPF dependencies</sub>
+<sub>BTF support for <a href="https://github.com/kenzok8/openwrt-daede">openwrt-daede</a>, <a href="https://github.com/kenzok8/openwrt-honk">openwrt-honk</a> and other eBPF dependencies</sub>
 </div>
