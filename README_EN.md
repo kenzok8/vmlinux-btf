@@ -6,7 +6,7 @@
 
 [![Build](https://github.com/kenzok8/vmlinux-btf/actions/workflows/build.yml/badge.svg)](https://github.com/kenzok8/vmlinux-btf/actions/workflows/build.yml)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
-![Kernel](https://img.shields.io/badge/kernel-6.6%20%7C%206.12-orange.svg)
+![Kernel](https://img.shields.io/badge/kernel-6.6%20%7C%206.12%20%7C%206.18-orange.svg)
 
 **[简体中文](README.md) | English**
 
@@ -51,6 +51,7 @@ cilium/ebpf falls back here when
 |:--:|:--:|:--:|:--|
 | `6.6.x` | ImmortalWrt 24.10 | IPK | Stock OpenWrt 24.10 and 24.10-based images |
 | `6.12.x` | ImmortalWrt 25.12 | APK | 25.12-based images that lack BTF |
+| `6.18.x` | master / custom kernel | APK / IPK | master and derivative images on 6.18 kernels; pick by package manager |
 
 > ImmortalWrt's own images usually ship BTF in-kernel and don't need this package.
 

@@ -6,7 +6,7 @@
 
 [![Build](https://github.com/kenzok8/vmlinux-btf/actions/workflows/build.yml/badge.svg)](https://github.com/kenzok8/vmlinux-btf/actions/workflows/build.yml)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
-![Kernel](https://img.shields.io/badge/kernel-6.6%20%7C%206.12-orange.svg)
+![Kernel](https://img.shields.io/badge/kernel-6.6%20%7C%206.12%20%7C%206.18-orange.svg)
 
 **简体中文 | [English](README_EN.md)**
 
@@ -49,6 +49,7 @@ cilium/ebpf 在 /sys/kernel/btf/vmlinux 缺失时
 |:--:|:--:|:--:|:--|
 | `6.6.x` | ImmortalWrt 24.10 | IPK | 官方 OpenWrt 24.10、各类 24.10 衍生固件 |
 | `6.12.x` | ImmortalWrt 25.12 | APK | 不带 BTF 的 25.12 衍生固件 |
+| `6.18.x` | master / 自定义内核 | APK / IPK | 6.18 内核的 master 与衍生固件，按固件包管理选包 |
 
 > ImmortalWrt 自家固件通常已内置 BTF，无需本包。
 
